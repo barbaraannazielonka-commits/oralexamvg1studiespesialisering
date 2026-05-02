@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENG1008 Oral Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4a853;--blue:#5b9bd5;--rose:#d4697a;--green:#5bbf8a;--r:10px;--ease:0.22s ease;}
+[data-theme="dark"]{--bg:#0e1014;--surf:#161920;--surf2:#1e2330;--bdr:#2a3045;--tx:#dde2f0;--mu:#6b7594;}
+[data-theme="light"]{--bg:#f7f5f0;--surf:#ffffff;--surf2:#ede9e0;--bdr:#d5cfc0;--tx:#1c1a2e;--mu:#7a7590;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--tx);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;overflow-x:hidden;transition:background var(--ease),color var(--ease);}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:900;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;background:var(--surf);border-bottom:1px solid var(--bdr);transition:background var(--ease),border-color var(--ease);}
+.brand{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--gold);letter-spacing:0.1em;cursor:pointer;text-transform:uppercase;}
+.nav-r{display:flex;align-items:center;gap:4px;}
+.nav-r a,.nav-r button{background:none;border:none;color:var(--mu);text-decoration:none;font-size:0.8rem;font-family:'Outfit',sans-serif;padding:0.3rem 0.65rem;border-radius:6px;cursor:pointer;transition:all 0.18s;white-space:nowrap;font-weight:500;}
+.nav-r a:hover,.nav-r button:hover,.nav-r a.on{background:var(--surf2);color:var(--tx);}
+.nav-r a.on{color:var(--gold);font-weight:600;}
+.theme-toggle{display:flex;align-items:center;gap:5px;background:var(--surf2)!important;border:1px solid var(--bdr)!important;border-radius:20px!important;padding:0.28rem 0.75rem!important;font-size:0.75rem!important;color:var(--mu)!important;margin-left:6px;}
+.theme-toggle:hover{border-color:var(--gold)!important;color:var(--gold)!important;}
+
+/* PAGES */
+.pg{display:none;min-height:100vh;padding-top:58px;animation:fadeUp 0.3s ease both;}
+.pg.on{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* HERO */
+.hero{min-height:calc(100vh - 58px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 2rem 3rem;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(212,168,83,0.06) 0%,transparent 65%);pointer-events:none;}
+[data-theme="light"] .hero-glow{background:radial-gradient(circle,rgba(212,168,83,0.1) 0%,transparent 65%);}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(212,168,83,0.09);border:1px solid rgba(212,168,83,0.3);color:var(--gold);padding:0.35rem 1rem;border-radius:100px;font-size:0.72rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2rem;animation:fadeUp 0.4s ease both;}
+.badge-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+.hero h1{font-family:'Lora',serif;font-size:clamp(2.4rem,6vw,4.8rem);font-weight:700;line-height:1.08;max-width:760px;margin-bottom:1.2rem;animation:fadeUp 0.4s 0.08s ease both;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:1rem;color:var(--mu);max-width:480px;margin-bottom:2.5rem;animation:fadeUp 0.4s 0.15s ease both;}
+.stats{display:flex;gap:2.5rem;margin-bottom:2.5rem;animation:fadeUp 0.4s 0.22s ease both;flex-wrap:wrap;justify-content:center;}
+.stat .n{font-family:'Lora',serif;font-size:1.9rem;font-weight:700;color:var(--gold);display:block;}
+.stat .l{font-size:0.68rem;color:var(--mu);text-transform:uppercase;letter-spacing:0.08em;}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeUp 0.4s 0.28s ease both;}
+.btn-p{background:var(--gold);color:#0e1014;font-weight:700;font-size:0.86rem;padding:0.68rem 1.6rem;border-radius:8px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;text-decoration:none;}
+.btn-p:hover{background:#e0b85e;transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,168,83,0.28);}
+.btn-s{background:var(--surf2);color:var(--tx);font-weight:500;font-size:0.86rem;padding:0.68rem 1.6rem;border-radius:8px;border:1px solid var(--bdr);cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;text-decoration:none;}
+.btn-s:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+
+/* PAGE INNER */
+.wrap{max-width:1060px;margin:0 auto;padding:3rem 2rem 5rem;}
+.slabel{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.6rem;}
+.stitle{font-family:'Lora',serif;font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:700;line-height:1.15;margin-bottom:0.8rem;}
+.sdesc{color:var(--mu);font-size:0.92rem;max-width:580px;margin-bottom:2.5rem;line-height:1.65;}
+
+/* TOPIC CARDS */
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem;margin-top:2rem;}
+.tcard{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:1.7rem;transition:all 0.28s;position:relative;overflow:hidden;}
+.tcard::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--cc);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.tcard:hover{border-color:var(--cc);transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,0.18);}
+.tcard:hover::after{transform:scaleX(1);}
+.tmeta{display:flex;justify-content:space-between;margin-bottom:0.65rem;}
+.tnum{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--cc);letter-spacing:0.1em;}
+.tcnt{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--mu);}
+.tcard h3{font-family:'Lora',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.7rem;}
+.tcard p{font-size:0.82rem;color:var(--mu);margin-bottom:1.1rem;line-height:1.6;}
+.qlist{list-style:none;display:flex;flex-direction:column;gap:0.4rem;}
+.qlist li{font-size:0.79rem;color:var(--mu);padding:0.42rem 0.65rem 0.42rem 0.55rem;background:rgba(128,128,128,0.04);border-radius:6px;border-left:2px solid var(--cc);cursor:pointer;transition:all 0.18s;display:flex;align-items:flex-start;gap:0.45rem;}
+.qlist li:hover{background:rgba(212,168,83,0.06);color:var(--tx);padding-left:0.75rem;}
+.qarr{color:var(--cc);font-size:0.65rem;margin-top:3px;flex-shrink:0;}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;position:relative;margin-bottom:2rem;}
+.tl-line{position:absolute;left:26px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--blue),var(--rose));opacity:0.2;}
+.tl-item{display:flex;gap:1.4rem;padding:1.4rem 0;}
+.tl-dot{width:52px;height:52px;min-width:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:500;border:2px solid;background:var(--bg);z-index:1;transition:background var(--ease);}
+.tl-body h4{font-size:0.95rem;font-weight:600;margin-bottom:0.3rem;}
+.tl-body p{font-size:0.83rem;color:var(--mu);line-height:1.6;}
+.pill{display:inline-block;background:var(--surf2);border:1px solid var(--bdr);color:var(--mu);font-family:'JetBrains Mono',monospace;font-size:0.64rem;padding:0.16rem 0.5rem;border-radius:100px;margin-bottom:0.3rem;}
+
+/* GRADES */
+.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2rem;}
+.gcard{border-radius:var(--r);padding:1.6rem;border:1px solid var(--bdr);background:var(--surf);}
+.gcard.g6{border-color:rgba(91,191,138,0.35);background:rgba(91,191,138,0.03);}
+.gcard.g4{border-color:rgba(91,155,213,0.35);background:rgba(91,155,213,0.03);}
+.gcard.g2{border-color:rgba(212,105,122,0.3);background:rgba(212,105,122,0.03);}
+.gbadge{font-family:'Lora',serif;font-size:2.3rem;font-weight:700;display:block;margin-bottom:0.2rem;}
+.g6 .gbadge{color:var(--green);}
+.g4 .gbadge{color:var(--blue);}
+.g2 .gbadge{color:var(--rose);}
+.glbl{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;font-family:'JetBrains Mono',monospace;margin-bottom:0.9rem;}
+.g6 .glbl{color:var(--green);}
+.g4 .glbl{color:var(--blue);}
+.g2 .glbl{color:var(--rose);}
+.gcard ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem;}
+.gcard li{font-size:0.8rem;color:var(--mu);padding-left:1rem;position:relative;line-height:1.5;}
+.gcard li::before{content:'→';position:absolute;left:0;font-size:0.65rem;}
+.g6 li::before{color:var(--green);}
+.g4 li::before{color:var(--blue);}
+.g2 li::before{color:var(--rose);}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:1.6rem;flex-wrap:wrap;}
+.tabbtn{background:var(--surf2);border:1px solid var(--bdr);color:var(--mu);padding:0.42rem 1.05rem;border-radius:7px;font-size:0.8rem;font-family:'Outfit',sans-serif;cursor:pointer;transition:all 0.18s;font-weight:500;}
+.tabbtn.on{background:var(--gold);color:#0e1014;border-color:var(--gold);font-weight:700;}
+.tabbtn:hover:not(.on){border-color:var(--gold);color:var(--gold);}
+.tabpanel{display:none;animation:fadeUp 0.25s ease;}
+.tabpanel.on{display:block;}
+.phrases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;}
+.pgroup{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:1.3rem;}
+.pgroup h4{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;font-family:'JetBrains Mono',monospace;color:var(--gold);margin-bottom:0.8rem;padding-bottom:0.55rem;border-bottom:1px solid var(--bdr);}
+.pgroup ul{list-style:none;display:flex;flex-direction:column;gap:0.4rem;}
+.pgroup li{font-size:0.82rem;color:var(--mu);padding:0.35rem 0.6rem;border-radius:5px;background:rgba(128,128,128,0.03);transition:all 0.18s;}
+.pgroup li:hover{background:rgba(212,168,83,0.07);color:var(--gold);}
+.link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:0.9rem;}
+.lgroup{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:1.1rem;}
+.lgroup h5{font-size:0.64rem;text-transform:uppercase;letter-spacing:0.08em;font-family:'JetBrains Mono',monospace;color:var(--blue);margin-bottom:0.65rem;}
+.ltags{display:flex;flex-wrap:wrap;gap:0.3rem;}
+.ltag{background:rgba(91,155,213,0.07);border:1px solid rgba(91,155,213,0.2);color:var(--blue);font-size:0.73rem;padding:0.16rem 0.5rem;border-radius:100px;}
+
+/* APA TABLE */
+.apa-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bdr);}
+.apa-table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+.apa-table th{text-align:left;padding:0.65rem 1rem;background:var(--surf2);font-weight:600;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--mu);}
+.apa-table td{padding:0.85rem 1rem;border-top:1px solid var(--bdr);vertical-align:top;line-height:1.6;}
+.apa-table tr:hover td{background:var(--surf2);}
+.atype{color:var(--gold);font-weight:600;white-space:nowrap;font-size:0.8rem;}
+.afmt{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--mu);}
+.aex{font-size:0.78rem;color:var(--mu);margin-top:0.35rem;}
+
+/* WEEK GRID */
+.week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+.wcard{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:1.3rem;transition:all 0.2s;}
+.wcard:hover{border-color:var(--gold);transform:translateY(-2px);}
+.wnum{font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:var(--gold);letter-spacing:0.1em;margin-bottom:0.4rem;}
+.wcard h4{font-size:0.88rem;font-weight:600;margin-bottom:0.35rem;}
+.wcard p{font-size:0.79rem;color:var(--mu);line-height:1.5;}
+
+/* TIP BOXES */
+.tip{border-radius:var(--r);padding:1rem 1.3rem;display:flex;gap:0.85rem;margin:1.2rem 0;align-items:flex-start;}
+.tip.warn{background:rgba(212,105,122,0.07);border:1px solid rgba(212,105,122,0.22);}
+.tip.info{background:rgba(91,155,213,0.07);border:1px solid rgba(91,155,213,0.22);}
+.tip.ok{background:rgba(91,191,138,0.07);border:1px solid rgba(91,191,138,0.22);}
+.tip.gold{background:rgba(212,168,83,0.07);border:1px solid rgba(212,168,83,0.22);}
+.tip p{font-size:0.83rem;color:var(--tx);line-height:1.6;}
+.tip p strong{color:var(--gold);}
+.tip-i{font-size:0.95rem;min-width:1.3rem;line-height:1.75;}
+
+/* STRUCTURE STEPS */
+.steps{display:flex;flex-direction:column;}
+.step{display:flex;gap:1rem;padding:0.95rem 0;border-bottom:1px solid var(--bdr);}
+.step:last-child{border-bottom:none;}
+.step-n{width:30px;height:30px;min-width:30px;border-radius:50%;background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.25);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:500;}
+.step-b h4{font-size:0.88rem;font-weight:600;margin-bottom:0.25rem;}
+.step-b p{font-size:0.8rem;color:var(--mu);line-height:1.55;}
+
+/* DETAIL PAGE */
+.back-btn{display:inline-flex;align-items:center;gap:0.45rem;color:var(--mu);font-size:0.82rem;cursor:pointer;border:none;background:none;font-family:'Outfit',sans-serif;transition:color 0.18s;margin-bottom:1.8rem;padding:0;font-weight:500;}
+.back-btn:hover{color:var(--gold);}
+.detail-hero{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:2.2rem;margin-bottom:1.5rem;position:relative;overflow:hidden;}
+.detail-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--cc,var(--gold));}
+.detail-hero .dtag{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--cc,var(--gold));letter-spacing:0.1em;margin-bottom:0.7rem;text-transform:uppercase;}
+.detail-hero h2{font-family:'Lora',serif;font-size:clamp(1.4rem,2.8vw,2rem);font-weight:700;margin-bottom:0.7rem;line-height:1.25;}
+.detail-hero p{color:var(--mu);font-size:0.9rem;max-width:680px;line-height:1.65;}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+.dcard{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:1.6rem;}
+.dcard h3{font-size:0.95rem;font-weight:600;margin-bottom:0.9rem;display:flex;align-items:center;gap:0.5rem;}
+.dcard.full{grid-column:1/-1;}
+.dcard ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
+.dcard li{font-size:0.83rem;color:var(--mu);padding-left:1.1rem;position:relative;line-height:1.55;}
+.dcard li::before{content:'•';position:absolute;left:0;color:var(--cc,var(--gold));}
+.sources-list{display:flex;flex-direction:column;gap:0.85rem;}
+.src{background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:1rem 1.15rem;}
+.src-title{font-weight:600;font-size:0.86rem;margin-bottom:0.22rem;}
+.src-apa{font-family:'JetBrains Mono',monospace;font-size:0.69rem;color:var(--mu);margin-bottom:0.28rem;word-break:break-all;}
+.src-note{font-size:0.76rem;color:var(--mu);font-style:italic;}
+.sbadge{display:inline-block;font-size:0.64rem;padding:0.08rem 0.45rem;border-radius:100px;margin-bottom:0.35rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.05em;}
+.b-ac{background:rgba(91,191,138,0.1);border:1px solid rgba(91,191,138,0.25);color:var(--green);}
+.b-nw{background:rgba(91,155,213,0.1);border:1px solid rgba(91,155,213,0.25);color:var(--blue);}
+.b-or{background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.25);color:var(--gold);}
+.vtags{display:flex;flex-wrap:wrap;gap:0.45rem;}
+.vtag{background:var(--surf2);border:1px solid var(--bdr);color:var(--tx);font-size:0.76rem;padding:0.22rem 0.65rem;border-radius:6px;cursor:default;transition:all 0.18s;}
+.vtag:hover{border-color:var(--gold);color:var(--gold);}
+
+/* DIVIDER */
+hr.dv{border:none;border-top:1px solid var(--bdr);margin:2.5rem 0;}
+
+/* MUST tag */
+.must{display:inline-block;background:rgba(212,105,122,0.12);border:1px solid rgba(212,105,122,0.3);color:var(--rose);font-size:0.62rem;padding:0.05rem 0.4rem;border-radius:4px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.05em;margin-left:0.4rem;vertical-align:middle;}
+
+/* FOOTER */
+footer{background:var(--surf);border-top:1px solid var(--bdr);text-align:center;padding:2.5rem 2rem;color:var(--mu);font-size:0.82rem;transition:background var(--ease);}
+footer strong{color:var(--gold);}
+
+@media(max-width:880px){.grade-grid{grid-template-columns:1fr;}.dgrid{grid-template-columns:1fr;}.dcard.full{grid-column:1;}}
+@media(max-width:640px){.nav-r a:not(.theme-toggle):not([id="nav-home"]){display:none;}.hero h1{font-size:2.1rem;}.stats{gap:1.5rem;}}
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <span class="brand" onclick="go('home')">ENG1008 · Oral Exam</span>
+  <div class="nav-r">
+    <a href="#" id="nav-home" class="on" onclick="go('home');return false;">Home</a>
+    <a href="#" id="nav-topics" onclick="go('topics');return false;">Topics</a>
+    <a href="#" id="nav-exam" onclick="go('exam');return false;">Exam Guide</a>
+    <a href="#" id="nav-lang" onclick="go('lang');return false;">Language</a>
+    <a href="#" id="nav-src" onclick="go('src');return false;">Sources</a>
+    <a href="#" id="nav-plan" onclick="go('plan');return false;">Plan</a>
+    <button class="theme-toggle" onclick="toggleTheme()"><span id="tico">☀️</span><span id="tlbl">Light</span></button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="pg on" id="pg-home">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="badge"><span class="badge-dot"></span>ENG1008 · Vg1 Studiespesialisering</div>
+    <h1>Your <em>Complete</em><br>Oral Exam Guide</h1>
+    <p class="hero-sub">Everything from topic prep to grade-6 habits — organised into clear sections so you can find what you need fast.</p>
+    <div class="stats">
+      <div class="stat"><span class="n">30</span><span class="l">Minutes total</span></div>
+      <div class="stat"><span class="n">24h</span><span class="l">Prep time</span></div>
+      <div class="stat"><span class="n">3</span><span class="l">Topics</span></div>
+      <div class="stat"><span class="n">50/50</span><span class="l">Language / Content</span></div>
+    </div>
+    <div class="cta">
+      <button class="btn-p" onclick="go('topics')">Explore Topics →</button>
+      <button class="btn-s" onclick="go('exam')">How the Exam Works</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOPICS -->
+<div class="pg" id="pg-topics">
+<div class="wrap">
+  <p class="slabel">What you might draw</p>
+  <h2 class="stitle">The Three Exam Topics</h2>
+  <p class="sdesc">You will draw one topic on preparation day. Click any question to get a full preparation guide — structure, key concepts, vocabulary, and credible sources ready to cite.</p>
+  <div class="topics-grid">
+    <div class="tcard" style="--cc:#d4a853;">
+      <div class="tmeta"><span class="tnum">TOPIC 01</span><span class="tcnt">4 questions</span></div>
+      <h3>Health &amp; Life Skills</h3>
+      <p>Technology, social media, AI, mental health, and making responsible life choices.</p>
+      <ul class="qlist">
+        <li onclick="openQ('t1q1')"><span class="qarr">→</span>How does social media influence young people's mental health?</li>
+        <li onclick="openQ('t1q2')"><span class="qarr">→</span>How do video games shape identity and self-expression?</li>
+        <li onclick="openQ('t1q3')"><span class="qarr">→</span>Has AI improved or weakened how we communicate?</li>
+        <li onclick="openQ('t1q4')"><span class="qarr">→</span>Should there be stricter rules for social media platforms?</li>
+      </ul>
+    </div>
+    <div class="tcard" style="--cc:#5b9bd5;">
+      <div class="tmeta"><span class="tnum" style="color:#5b9bd5">TOPIC 02</span><span class="tcnt">4 questions</span></div>
+      <h3>Democracy &amp; Citizenship</h3>
+      <p>Political dissatisfaction, activism, cultural expression, and civic responsibility.</p>
+      <ul class="qlist" style="--cc:#5b9bd5">
+        <li onclick="openQ('t2q1')"><span class="qarr" style="color:#5b9bd5">→</span>What can the "No Kings" movement tell us about political dissatisfaction?</li>
+        <li onclick="openQ('t2q2')"><span class="qarr" style="color:#5b9bd5">→</span>How do figures like Charlie Kirk influence political debates?</li>
+        <li onclick="openQ('t2q3')"><span class="qarr" style="color:#5b9bd5">→</span>How does the Civil Rights Movement compare to Black Lives Matter?</li>
+        <li onclick="openQ('t2q4')"><span class="qarr" style="color:#5b9bd5">→</span>What role does culture (e.g. Bad Bunny) play in political expression?</li>
+      </ul>
+    </div>
+    <div class="tcard" style="--cc:#d4697a;">
+      <div class="tmeta"><span class="tnum" style="color:#d4697a">TOPIC 03</span><span class="tcnt">5 questions</span></div>
+      <h3>Challenges Faced by English-Speaking People</h3>
+      <p>Identity, discrimination, inequality, literature, and social justice.</p>
+      <ul class="qlist" style="--cc:#d4697a">
+        <li onclick="openQ('t3q1')"><span class="qarr" style="color:#d4697a">→</span>What challenges do ethnic minorities in the US face today?</li>
+        <li onclick="openQ('t3q2')"><span class="qarr" style="color:#d4697a">→</span>What message does Colin in Black &amp; White communicate about race?</li>
+        <li onclick="openQ('t3q3')"><span class="qarr" style="color:#d4697a">→</span>How can literature help us understand discrimination?</li>
+        <li onclick="openQ('t3q4')"><span class="qarr" style="color:#d4697a">→</span>Has society become more equal, or do inequalities still persist?</li>
+        <li onclick="openQ('t3q5')"><span class="qarr" style="color:#d4697a">→</span>How does Black and White by Paul Volponi explore privilege?</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TOPIC DETAIL -->
+<div class="pg" id="pg-detail">
+<div class="wrap">
+  <button class="back-btn" onclick="go('topics')">← Back to all topics</button>
+  <div id="detail-content"></div>
+</div>
+</div>
+
+<!-- EXAM GUIDE -->
+<div class="pg" id="pg-exam">
+<div class="wrap">
+  <p class="slabel">Know the format</p>
+  <h2 class="stitle">How the Exam Works</h2>
+  <p class="sdesc">The exam lasts up to 30 minutes, split into two parts. Understanding the structure is the first step to doing well.</p>
+  <div class="timeline">
+    <div class="tl-line"></div>
+    <div class="tl-item">
+      <div class="tl-dot" style="color:var(--gold);border-color:var(--gold);">PREP</div>
+      <div class="tl-body">
+        <span class="pill">24 hours before exam</span>
+        <h4>Preparation Day</h4>
+        <p>Draw your topic and use the full school day to prepare. All aids allowed — internet, AI, books. By <strong>15:00</strong> tell your teacher whether you will do a prepared presentation. Go home, finalise notes, eat well, and sleep.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="color:var(--green);border-color:var(--green);">P1</div>
+      <div class="tl-body">
+        <span class="pill">Up to 10 minutes · Optional but strongly recommended</span>
+        <h4>Part 1 — Your Prepared Presentation</h4>
+        <p>Present with slides and keyword notes. You <strong>must cite your sources by name as you speak</strong> — this is a requirement. Keep slides to keywords only, never full sentences. Gives you control over how the conversation begins.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="color:var(--blue);border-color:var(--blue);">P2</div>
+      <div class="tl-body">
+        <span class="pill">~20 minutes · No aids allowed</span>
+        <h4>Part 2 — Conversation with Examiner &amp; Assessor</h4>
+        <p>Follow-up questions on your presentation, then broader topic questions. This is where grade-6 students shine — by analysing, comparing perspectives, and thinking critically on the spot.</p>
+      </div>
+    </div>
+  </div>
+  <div class="tip gold">
+    <span class="tip-i">💡</span>
+    <p><strong>Smart choice:</strong> Always do a prepared presentation in Part 1. It gives you control and shows your preparation. Don't leave it all to chance in Part 2.</p>
+  </div>
+  <hr class="dv">
+  <h3 style="font-family:'Lora',serif;font-size:1.5rem;margin-bottom:0.7rem;">What Each Grade Looks Like</h3>
+  <p style="color:var(--mu);font-size:0.88rem;margin-bottom:1.5rem;">50% language &amp; communication · 50% subject content. The difference between a 4 and a 6 is <em>depth</em>.</p>
+  <div class="grade-grid">
+    <div class="gcard g6"><span class="gbadge">6</span><div class="glbl">Excellent</div><ul>
+      <li>Precise, nuanced, idiomatic language</li><li>In-depth analysis — not just description</li>
+      <li>Multiple perspectives compared critically</li><li>Sources used independently &amp; critically</li>
+      <li>Strong intercultural competence</li><li>Self-corrects errors naturally</li>
+    </ul></div>
+    <div class="gcard g4"><span class="gbadge">4</span><div class="glbl">Good</div><ul>
+      <li>Clear, varied, academic vocabulary</li><li>Some analysis and reflection</li>
+      <li>Refers to sources relevantly</li><li>Good listening &amp; response skills</li>
+      <li>Good grammar, few disruptive errors</li>
+    </ul></div>
+    <div class="gcard g2"><span class="gbadge">2</span><div class="glbl">Pass</div><ul>
+      <li>Simple but understandable language</li><li>Reproduces knowledge, basic reflection</li>
+      <li>Uses some English sources</li><li>May rely on Norwegian at times</li>
+    </ul></div>
+  </div>
+  <div class="tip info" style="margin-top:1.5rem;">
+    <span class="tip-i">🔑</span>
+    <p>Grade-6 phrases: <strong>"This is more complex than it might first appear, because..."</strong> · <strong>"While many argue X, I would contend that..."</strong> · <strong>"The implications of this are significant: if... then..."</strong></p>
+  </div>
+  <hr class="dv">
+  <h3 style="font-family:'Lora',serif;font-size:1.5rem;margin-bottom:1.4rem;">Presentation Structure Template</h3>
+  <div class="dcard" style="background:var(--surf);border:1px solid var(--bdr);">
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div class="step-b"><h4>Introduction (~1.5 min)</h4><p>Hook your audience. State your name, topic, and problem question (problemstilling). Preview your main points.</p></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-b"><h4>Background (~1.5 min)</h4><p>Give necessary context. Who needs to know what to follow your argument?</p></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-b"><h4>Main Body (~5 min)</h4><p>2–3 main points, each supported by evidence from English-language sources. Analyse — don't just describe.</p></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-b"><h4>Conclusion (~1 min)</h4><p>Summarise your key arguments. State your overall answer. End with a strong closing sentence.</p></div></div>
+      <div class="step"><div class="step-n">5</div><div class="step-b"><h4>Source Slide <span class="must">REQUIRED</span></h4><p>APA-formatted list of at least 5 sources. Say: "As you can see, I have used five sources, including..." — and name them briefly.</p></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- LANGUAGE -->
+<div class="pg" id="pg-lang">
+<div class="wrap">
+  <p class="slabel">Speak like a grade-6 student</p>
+  <h2 class="stitle">Language &amp; Phrases</h2>
+  <p class="sdesc">Using the right phrases at the right moments makes your presentation sound polished and professional.</p>
+  <div class="tabs">
+    <button class="tabbtn on" onclick="switchTab(this,'lp1')">Presentation Phrases</button>
+    <button class="tabbtn" onclick="switchTab(this,'lp2')">Linking Words</button>
+    <button class="tabbtn" onclick="switchTab(this,'lp3')">Citing Sources</button>
+    <button class="tabbtn" onclick="switchTab(this,'lp4')">Conversation</button>
+  </div>
+  <div class="tabpanel on" id="lp1">
+    <div class="phrases-grid">
+      <div class="pgroup"><h4>Opening</h4><ul><li>Good morning — my name is ... and I'm here to present...</li><li>My purpose today is to talk about...</li><li>I will be dealing with the question of...</li></ul></div>
+      <div class="pgroup"><h4>Outlining Structure</h4><ul><li>First I'd like to say a few words about...</li><li>I'll begin with ... and then move on to...</li><li>Let's start by looking at...</li></ul></div>
+      <div class="pgroup"><h4>Moving Between Points</h4><ul><li>Let's now turn to...</li><li>Moving on to...</li><li>This brings me to my next point...</li><li>Now I'd like to discuss...</li></ul></div>
+      <div class="pgroup"><h4>Referring to Visuals</h4><ul><li>As you can see from this slide...</li><li>Let me show you a picture of...</li><li>What this illustrates is...</li><li>Let's move on to the next slide.</li></ul></div>
+      <div class="pgroup"><h4>Concluding</h4><ul><li>In conclusion, I would like to say...</li><li>So, to sum up...</li><li>Let me end by saying that...</li><li>Thank you for your attention.</li></ul></div>
+      <div class="pgroup"><h4>Responding to Questions</h4><ul><li>That's a good question...</li><li>If I understood you correctly...</li><li>Could you please rephrase that?</li><li>I'll have to give some thought to that.</li></ul></div>
+    </div>
+  </div>
+  <div class="tabpanel" id="lp2">
+    <div class="link-grid">
+      <div class="lgroup"><h5>Adding</h5><div class="ltags"><span class="ltag">Furthermore</span><span class="ltag">Moreover</span><span class="ltag">In addition</span><span class="ltag">Besides</span><span class="ltag">Not only…but also</span></div></div>
+      <div class="lgroup"><h5>Contrasting</h5><div class="ltags"><span class="ltag">However</span><span class="ltag">Nevertheless</span><span class="ltag">On the other hand</span><span class="ltag">In contrast</span><span class="ltag">Although</span><span class="ltag">Despite</span></div></div>
+      <div class="lgroup"><h5>Giving Reasons</h5><div class="ltags"><span class="ltag">Because</span><span class="ltag">Since</span><span class="ltag">As a result of</span><span class="ltag">Due to</span><span class="ltag">Given that</span></div></div>
+      <div class="lgroup"><h5>Showing Results</h5><div class="ltags"><span class="ltag">Therefore</span><span class="ltag">Consequently</span><span class="ltag">As a result</span><span class="ltag">Hence</span><span class="ltag">This leads to</span></div></div>
+      <div class="lgroup"><h5>Giving Examples</h5><div class="ltags"><span class="ltag">For example</span><span class="ltag">For instance</span><span class="ltag">To illustrate</span><span class="ltag">Such as</span></div></div>
+      <div class="lgroup"><h5>Emphasising</h5><div class="ltags"><span class="ltag">Importantly</span><span class="ltag">Significantly</span><span class="ltag">Above all</span><span class="ltag">It is worth noting that</span></div></div>
+      <div class="lgroup"><h5>Conceding</h5><div class="ltags"><span class="ltag">Admittedly</span><span class="ltag">It is true that</span><span class="ltag">Even if</span><span class="ltag">While it is the case that</span></div></div>
+      <div class="lgroup"><h5>Concluding</h5><div class="ltags"><span class="ltag">In conclusion</span><span class="ltag">To summarise</span><span class="ltag">Overall</span><span class="ltag">All things considered</span></div></div>
+    </div>
+    <div class="tip info" style="margin-top:1.4rem;"><span class="tip-i">💬</span><p>After every sentence in practice, ask: <strong>"Do I need a linking word here?"</strong> Three sentences in a row with no link word = add cohesion.</p></div>
+  </div>
+  <div class="tabpanel" id="lp3">
+    <div class="phrases-grid">
+      <div class="pgroup"><h4>Introducing a Source</h4><ul><li>According to the BBC (2023)...</li><li>As the Guardian reports...</li><li>Research by Oxford University suggests that...</li><li>A study by UNICEF found that...</li></ul></div>
+      <div class="pgroup"><h4>Evaluating a Source</h4><ul><li>This source is reliable because it is peer-reviewed.</li><li>We should note this article may have a political bias.</li><li>In contrast to Smith (2021), Jones (2022) argues that...</li></ul></div>
+      <div class="pgroup"><h4>Disagreeing with a Source</h4><ul><li>While the author argues X, I would challenge this because...</li><li>This may be true in the US context, but in Norway...</li><li>This perspective overlooks the fact that...</li></ul></div>
+    </div>
+    <div class="tip gold" style="margin-top:1.4rem;"><span class="tip-i">⭐</span><p>At grade 6 you must cite sources <strong>"selvstendig og kritisk"</strong> — don't just quote, evaluate them, compare views, and make the source part of your own argument. <strong>You must name your sources as you speak — this is a requirement.</strong></p></div>
+  </div>
+  <div class="tabpanel" id="lp4">
+    <div class="phrases-grid">
+      <div class="pgroup"><h4>If You Don't Understand</h4><ul><li>I'm not sure I understood — could you rephrase it, please?</li><li>Could you clarify what you mean by...?</li></ul></div>
+      <div class="pgroup"><h4>If You Don't Know</h4><ul><li>That's interesting — I haven't looked at that aspect, but I think...</li><li>Never go silent — always reason out loud.</li></ul></div>
+      <div class="pgroup"><h4>If You Make a Mistake</h4><ul><li>Actually, let me rephrase that...</li><li>What I meant to say was...</li><li>To be more precise...</li></ul></div>
+      <div class="pgroup"><h4>Showing Depth (Grade 6)</h4><ul><li>This is more complex than it might first appear, because...</li><li>While many argue X, I would contend that...</li><li>The implications of this are significant: if... then...</li></ul></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SOURCES -->
+<div class="pg" id="pg-src">
+<div class="wrap">
+  <p class="slabel">APA 7th Edition</p>
+  <h2 class="stitle">Citing Your Sources</h2>
+  <p class="sdesc">Use at least 5 English-language sources. Your final slide must be an APA reference list. You will be asked about your sources in the conversation.</p>
+  <div class="apa-wrap">
+    <table class="apa-table">
+      <thead><tr><th>Source Type</th><th>Format &amp; Example</th></tr></thead>
+      <tbody>
+        <tr><td class="atype">Website / Online Article</td><td><div class="afmt">Author, A. A. (Year, Month Day). Title of article. Website Name. URL</div><div class="aex">Smith, J. (2023, March 14). The rise of English as a global language. BBC News. https://www.bbc.com/...</div></td></tr>
+        <tr><td class="atype">Book</td><td><div class="afmt">Author, A. A. (Year). Title of work: Subtitle. Publisher.</div><div class="aex">Crystal, D. (2003). English as a global language (2nd ed.). Cambridge University Press.</div></td></tr>
+        <tr><td class="atype">News Article</td><td><div class="afmt">Journalist, A. (Year, Month Day). Headline. Newspaper Name. URL</div><div class="aex">Johnson, T. (2022, September 5). Minorities in America face new challenges. The New York Times. https://...</div></td></tr>
+        <tr><td class="atype">No Author</td><td><div class="afmt">Title of article. (Year, Month Day). Website Name. URL</div><div class="aex">Democracy index 2023. (2024, January). The Economist Intelligence Unit. https://...</div></td></tr>
+        <tr><td class="atype">In-text (Speaking)</td><td><div style="font-size:0.86rem;">"According to Crystal (2003), ..." · "...which affects young people globally (UNICEF, 2022)."</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip info" style="margin-top:1.5rem;"><span class="tip-i">💡</span><p><strong>APA Tip:</strong> Use <strong>Scribbr.com</strong> or <strong>Zotero</strong> to generate references automatically. Always double-check — generators sometimes make mistakes with author names, dates, or URLs.</p></div>
+</div>
+</div>
+
+<!-- PLAN -->
+<div class="pg" id="pg-plan">
+<div class="wrap">
+  <p class="slabel">Spread your preparation</p>
+  <h2 class="stitle">6-Week Preparation Plan</h2>
+  <p class="sdesc">Students who spread preparation over time always feel more confident than those who cram.</p>
+  <div class="week-grid">
+    <div class="wcard"><div class="wnum">WEEK 1 · NOW</div><h4>Understand the Exam</h4><p>Read this guide fully. Review the curriculum goals. Explore all three possible topics.</p></div>
+    <div class="wcard"><div class="wnum">WEEK 2</div><h4>Choose &amp; Research</h4><p>Choose your top 3 likely topics. Gather English-language sources. Practise speaking about each for 2–3 minutes.</p></div>
+    <div class="wcard"><div class="wnum">WEEK 3</div><h4>Build Vocabulary</h4><p>Create vocabulary lists for each topic. Learn 5 APA citations. Record yourself speaking — listen back critically.</p></div>
+    <div class="wcard"><div class="wnum">WEEK 4</div><h4>Create &amp; Practise</h4><p>Build a PowerPoint template. Practise full 8–10 min presentations. Refine linking words and academic phrases.</p></div>
+    <div class="wcard"><div class="wnum">WEEK 5</div><h4>Simulate Exam Day</h4><p>Simulate the 24-hour prep day. Do a full mock exam with a friend acting as examiner. Get feedback.</p></div>
+    <div class="wcard"><div class="wnum">WEEK 6</div><h4>Final Polish</h4><p>Final polish. Rest well. On prep day: stay calm, follow your process. Eat properly and sleep the night before.</p></div>
+  </div>
+  <div class="tip ok" style="margin-top:2rem;"><span class="tip-i">✅</span><p><strong>Daily habit:</strong> Speak English out loud for at least 10 minutes every day. Fluency comes from practice, not from memorising scripts.</p></div>
+  <hr class="dv">
+  <h3 style="font-family:'Lora',serif;font-size:1.5rem;margin-bottom:1.3rem;">Prep Day Action Plan</h3>
+  <div class="dcard" style="background:var(--surf);border:1px solid var(--bdr);">
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div class="step-b"><h4>First 30 min — Read &amp; Decide</h4><p>Read the topic. Brainstorm for 5 minutes. Choose your specific problem question — the most important decision of the day.</p></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-b"><h4>Research — Find 5+ Sources</h4><p>Search for English-language sources. Save them immediately with full APA details. Favour academic, news, and official sources.</p></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-b"><h4>Plan &amp; Create Slides</h4><p>Plan your presentation structure. Create your slides. Write keyword notes — not a script.</p></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-b"><h4>Practise Out Loud — Twice</h4><p>Practise your full presentation out loud at least twice. Time yourself. Prepare for likely follow-up questions.</p></div></div>
+      <div class="step"><div class="step-n">5</div><div class="step-b"><h4>By 15:00 — Tell Your Teacher</h4><p>Inform your teacher whether you will do a prepared presentation (Part 1) or not.</p></div></div>
+      <div class="step"><div class="step-n">6</div><div class="step-b"><h4>Evening — Rest</h4><p>Pack your materials. Eat properly. Sleep well. The work is done — trust your preparation.</p></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <p style="font-family:'Lora',serif;font-size:1.35rem;margin-bottom:0.4rem;">Good luck with your <strong>oral exam in English!</strong> 🎓</p>
+  <p>ENG1008 · English Vg1 Oral Exam Guide</p>
+</footer>
+<script>
+// ── ROUTING ──
+function go(name){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav-r a').forEach(a=>a.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  const nl=document.getElementById('nav-'+name);
+  if(nl)nl.classList.add('on');
+  window.scrollTo(0,0);
+}
+
+// ── THEME ──
+function toggleTheme(){
+  const html=document.documentElement;
+  const dark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('tico').textContent=dark?'🌙':'☀️';
+  document.getElementById('tlbl').textContent=dark?'Dark':'Light';
+}
+
+// ── TABS ──
+function switchTab(btn,id){
+  const pg=btn.closest('.pg');
+  pg.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('on'));
+  pg.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+
+// ── TOPIC DATA ──
+const QS={
+
+t1q1:{color:'#d4a853',tag:'TOPIC 01 · Health & Life Skills',
+title:'How does social media influence young people\'s mental health and self-image?',
+intro:'Social media is one of the defining features of growing up today. This question asks you to explore the psychological research and real-world evidence about how platforms like Instagram, TikTok, and Snapchat shape how young people feel about themselves — and to reflect on both the harms and the benefits.',
+structure:[
+{t:'Introduction',b:'Hook with a striking statistic — e.g. teens spend on average 4–7 hours per day on social media. State your problem question and your thesis. Preview your three main points. Make clear from the start what your argument is.'},
+{t:'Background',b:'Explain the rise of social media: over 5 billion users globally. Most popular platforms among youth today. Key concept: the "attention economy" — platforms are deliberately designed to maximise engagement, not wellbeing. This context is essential for understanding why harms occur.'},
+{t:'Main Point 1 — Negative effects',b:'Research links heavy social media use to anxiety, depression, and loneliness — especially for girls. Social comparison theory (Festinger): constant exposure to "highlight reels" creates unrealistic standards. Body image issues, cyberbullying, and FOMO (fear of missing out) are documented consequences. Cite Twenge and Haidt here.'},
+{t:'Main Point 2 — Positive effects',b:'Social media enables community-building, especially for marginalised groups (LGBTQ+ youth, minorities). Access to mental health resources and peer support networks. Creative expression and identity exploration. Can reduce isolation for young people in rural areas or those with disabilities. Balance your argument here.'},
+{t:'Critical Reflection',b:'Not all research agrees — some studies show correlation, not causation. Individual factors (resilience, home environment, time spent, type of content) matter enormously. The same platform can help one person and harm another. Key question: is social media the cause, or is it amplifying existing vulnerabilities?'},
+{t:'Conclusion',b:'Summarise: the evidence suggests social media can harm mental health, but the relationship is complex. Your overall answer: responsible use, digital literacy, and smarter regulation are key. End with a forward-looking statement — what should change?'}
+],
+concepts:[
+'Social comparison theory — we judge ourselves against others we see online',
+'The attention economy — platforms profit from keeping you scrolling',
+'Cyberbullying — harder to escape than physical bullying, follows you home',
+'FOMO (fear of missing out) — anxiety caused by seeing others\' social lives',
+'Body image and "highlight reels" — curated, unrealistic self-presentation',
+'Digital literacy — the ability to use media critically and responsibly',
+'Algorithm — the system that decides what content you see, and why',
+'Echo chambers — seeing only content that reinforces what you already believe',
+'Correlation vs causation — does social media cause harm, or just reflect it?',
+'Screen time — does time spent matter more than what you\'re doing?'
+],
+vocab:['self-image','social comparison','mental health','anxiety','depression','cyberbullying','algorithmic design','attention economy','digital literacy','FOMO','body image','resilience','wellbeing','regulation','highlight reel','correlation','causation','marginalised'],
+sources:[
+{b:'b-ac',t:'American Psychological Association — Health Advisory on Social Media',apa:'American Psychological Association. (2023). Health advisory on social media use in adolescence. APA. https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use',n:'Official APA health advisory — very credible, academic language, specific recommendations. Great for grade 6 citation.'},
+{b:'b-ac',t:'Haidt, J. — The Anxious Generation (2024)',apa:'Haidt, J. (2024). The anxious generation: How the great rewiring of childhood is causing an epidemic of mental illness. Penguin Press.',n:'The most cited recent academic book on this topic. Jonathan Haidt (NYU) is the leading researcher. Use to anchor your argument.'},
+{b:'b-or',t:'World Health Organisation — Mental Health of Adolescents',apa:'World Health Organization. (2023). Mental health of adolescents. WHO. https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health',n:'Highly credible institutional source. Good for global statistics on youth mental health.'},
+{b:'b-nw',t:'The Guardian — Social media and teen mental health',apa:'Weale, S. (2023, February 7). Social media is harming the mental health of teenagers. The Guardian. https://www.theguardian.com/',n:'Use for accessible reporting on research findings and real-world cases.'},
+{b:'b-nw',t:'BBC News — Australia bans social media for under-16s',apa:'BBC News. (2024, November 28). Australia passes law banning social media for under-16s. BBC. https://www.bbc.com/news/articles/c9dm1g6lp2no',n:'Great for the regulation debate and comparing global responses. Very recent and relevant.'}
+]},
+
+t1q2:{color:'#d4a853',tag:'TOPIC 01 · Health & Life Skills',
+title:'How do video games shape identity and self-expression among young people?',
+intro:'Gaming is no longer just entertainment — it is a major site of identity formation, social interaction, and creative self-expression for hundreds of millions of young people worldwide. This question invites a nuanced look at both the real benefits and the genuine concerns.',
+structure:[
+{t:'Introduction',b:'Hook: over 3 billion people play video games globally. State your thesis: games are a complex space for identity formation — neither simply harmful nor simply beneficial. Preview your main points.'},
+{t:'Background',b:'Brief history of gaming and its cultural evolution. Games now include massive online worlds (Minecraft, Fortnite, Roblox) where millions socialise daily. The rise of esports and streaming culture (Twitch, YouTube Gaming). Gaming is now a mainstream cultural form.'},
+{t:'Main Point 1 — Identity exploration',b:'Avatar customisation allows players to experiment with identity, gender, appearance, and personality. Role-play games let young people explore different social roles and moral choices in a safe space. Games like The Sims give creative control and a sense of self-authorship.'},
+{t:'Main Point 2 — Community and belonging',b:'Online gaming communities provide friendship, belonging, and shared culture for millions. Particularly valuable for young people who struggle socially in real life. Cross-cultural connections — gaming is a genuinely global language. Shared goals build teamwork and communication skills.'},
+{t:'Main Point 3 — Concerns',b:'Addiction and compulsive gaming — the WHO officially recognises "gaming disorder." Toxic communities: harassment, especially targeting women and minorities. The violent games debate — research is mixed, but worth acknowledging critically.'},
+{t:'Conclusion',b:'Games are a legitimate and important cultural space. The key is balance, awareness of risks, and inclusive design. Not so different from books and films — all media shape identity. The question is how, not whether.'}
+],
+concepts:[
+'Avatar — a digital representation of yourself in a game',
+'Identity formation — the process of developing your sense of self',
+'Gaming disorder — the WHO\'s classification of compulsive gaming as a health condition',
+'Toxic culture — hostile, exclusionary behaviour within gaming communities',
+'Esports — competitive gaming as a professional and spectator sport',
+'Narrative games — games with stories that explore moral and social issues',
+'Safe space — a context where you can explore without real-world consequences',
+'Cross-cultural connection — gaming as a shared language across cultures',
+'Creative agency — the ability to make meaningful choices and express yourself',
+'Role-play — taking on a character or perspective different from your own'
+],
+vocab:['avatar','identity formation','self-expression','virtual community','gaming disorder','esports','toxic culture','immersive','role-play','creative agency','digital citizenship','harassment','belonging','escapism','narrative','co-operation','competitive'],
+sources:[
+{b:'b-ac',t:'Przybylski & Weinstein — Violent Video Games and Adolescent Aggression (2019)',apa:'Przybylski, A. K., & Weinstein, N. (2019). Violent video game engagement is not associated with adolescents\' aggressive behaviour. Royal Society Open Science. https://doi.org/10.1098/rsos.171474',n:'Oxford University researchers — highly credible, peer-reviewed. Challenges the "violent games cause violence" narrative with actual data.'},
+{b:'b-or',t:'World Health Organisation — Gaming Disorder',apa:'World Health Organization. (2022). Gaming disorder. WHO. https://www.who.int/standards/classifications/frequently-asked-questions/gaming-disorder',n:'Official WHO definition — use when discussing addiction and health concerns. Very credible.'},
+{b:'b-nw',t:'The New York Times — Video games aren\'t as bad as you think',apa:'Pierson, D. (2021, August 7). Video games aren\'t as bad as you think. The New York Times. https://www.nytimes.com/',n:'Accessible summary of recent positive research. Good for a counterbalanced argument.'},
+{b:'b-ac',t:'Kowert, R. — Video Games and Well-being (2020)',apa:'Kowert, R. (2020). Video games and well-being: Press start. Palgrave Macmillan.',n:'Comprehensive academic overview of gaming\'s psychological effects. Shows depth of reading.'},
+{b:'b-nw',t:'BBC — The rise of women in gaming',apa:'BBC News. (2023, March 8). More women than ever are playing video games. BBC. https://www.bbc.com/news/technology',n:'Good for discussing gender, diversity, and toxic culture in gaming communities.'}
+]},
+
+t1q3:{color:'#d4a853',tag:'TOPIC 01 · Health & Life Skills',
+title:'Has AI improved or weakened how we communicate with each other?',
+intro:'Artificial intelligence is transforming communication in profound ways — from grammar checkers and translation tools to chatbots and deepfakes. This question asks you to evaluate whether this transformation is making human connection better or worse, and to argue a nuanced position.',
+structure:[
+{t:'Introduction',b:'Hook: ChatGPT reached 100 million users faster than any technology in history. AI now writes emails, generates images, and holds conversations. Thesis: AI has changed communication in both powerful and concerning ways — the key is how we use it.'},
+{t:'Background',b:'What is AI in communication? Large language models (GPT-4), translation tools (DeepL, Google Translate), voice assistants (Siri, Alexa), spam filters, autocomplete. Timeline: autocomplete → smart replies → generative AI. This is a technology that is evolving faster than regulation or social norms.'},
+{t:'Main Point 1 — AI improves communication',b:'Translation tools break down language barriers globally — DeepL and Google Translate enable communication across 100+ languages. AI helps people with dyslexia, autism, or language difficulties communicate more effectively. Productivity: AI drafts, summarises, and edits at scale. Access to information is faster and more personalised.'},
+{t:'Main Point 2 — AI weakens authentic communication',b:'Over-reliance on AI writing reduces original thought and personal voice. Deepfakes and AI-generated content erode trust — we can no longer easily verify what is real. Social media algorithms create echo chambers that polarise communities. The fear that human writing, empathy, and nuance will be devalued or replaced.'},
+{t:'Critical Reflection',b:'The key question is not whether AI communicates, but whether it replaces human meaning. A tool is only as good as its user. Compare to previous "threats" — the printing press, the telephone — communication always adapts. Regulation and AI literacy are essential. The EU AI Act (2024) is a key example.'},
+{t:'Conclusion',b:'AI is a powerful tool that can improve communication access and efficiency — especially for marginalised groups. But it risks replacing authenticity if used uncritically. The solution is digital literacy, ethical AI design, and human awareness.'}
+],
+concepts:[
+'Large Language Model (LLM) — AI trained on vast amounts of text to generate language',
+'Deepfake — AI-generated fake video, audio, or images that appear real',
+'Echo chamber — when algorithms only show you content matching your existing views',
+'Algorithm — the system that decides what content you see',
+'Digital literacy — the ability to use and critically evaluate digital tools',
+'Authenticity — whether communication is genuinely human and personal',
+'Misinformation — false or inaccurate information spread online',
+'Accessibility — AI making communication possible for people with disabilities',
+'Automation — AI performing tasks previously done by humans',
+'EU AI Act — the EU\'s 2024 law regulating artificial intelligence'
+],
+vocab:['artificial intelligence','large language model','deepfake','echo chamber','algorithm','digital literacy','authenticity','misinformation','accessibility','automation','generative AI','natural language processing','trust','polarisation','EU AI Act','surveillance','bias'],
+sources:[
+{b:'b-nw',t:'The Guardian — How AI is changing the way we communicate',apa:'Sample, I. (2023, May 2). The AI revolution in communication. The Guardian. https://www.theguardian.com/technology/artificial-intelligence',n:'Accessible and well-balanced overview of AI communication impacts.'},
+{b:'b-or',t:'UNESCO — Recommendation on the Ethics of AI',apa:'UNESCO. (2023). Recommendation on the ethics of artificial intelligence. UNESCO. https://www.unesco.org/en/artificial-intelligence/recommendation-ethics',n:'UN organisation — highly credible for ethical discussions. 193 countries adopted this.'},
+{b:'b-nw',t:'MIT Technology Review — Deepfakes and the threat to truth',apa:'Hao, K. (2022, February 14). Deepfakes and the threat to truth. MIT Technology Review. https://www.technologyreview.com/',n:'Excellent for the trust and misinformation angle. MIT is a top technical institution.'},
+{b:'b-or',t:'European Commission — EU AI Act (2024)',apa:'European Commission. (2024). Artificial Intelligence Act. EC. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai',n:'Primary source for AI regulation discussion — shows how governments are responding globally.'},
+{b:'b-nw',t:'BBC — How AI translation is breaking language barriers',apa:'BBC News. (2023, September 15). How AI translation is changing how we communicate. BBC. https://www.bbc.com/news/technology',n:'Good for the positive case: AI as a tool for inclusion and global connection.'}
+]},
+
+t1q4:{color:'#d4a853',tag:'TOPIC 01 · Health & Life Skills',
+title:'Should there be stricter rules for social media platforms?',
+intro:'This is a classic debate question that requires you to present both sides clearly before arguing your own position. It connects technology to law, democracy, and human rights — making it ideal for demonstrating intercultural competence and critical thinking.',
+structure:[
+{t:'Introduction',b:'Hook: social media companies have more users than any country has citizens, yet they operate with limited accountability. State your thesis: stricter, targeted rules are necessary — but must be carefully designed to protect both safety and freedom.'},
+{t:'Background',b:'Current landscape: Meta, TikTok, X/Twitter operate largely by self-regulation. Key harms: misinformation, mental health damage, addiction, privacy violations, political manipulation. Existing regulations: GDPR (EU), Australia\'s under-16 ban (2024), EU Digital Services Act (2023).'},
+{t:'Main Point 1 — Arguments FOR stricter rules',b:'Platforms profit from harmful content (outrage = engagement = ad revenue). Children are especially vulnerable — most platforms allow under-13s with minimal real protection. Misinformation has had real consequences: COVID-19 vaccine hesitancy, election interference. Self-regulation has repeatedly failed.'},
+{t:'Main Point 2 — Arguments AGAINST stricter rules',b:'Censorship risk: who decides what is "harmful"? Free speech is a fundamental democratic right. Innovation could be stifled by heavy-handed regulation. Authoritarian governments could misuse regulation to silence critics. Platforms already have content moderation tools — are they enough?'},
+{t:'Your Position — Critical Reflection',b:'A nuanced position: yes to regulation, but targeted and transparent. Key areas: age verification, algorithmic transparency, data privacy for minors, independent oversight. Not all regulation is censorship — food safety laws don\'t restrict what you eat. The EU DSA is a model worth examining.'},
+{t:'Conclusion',b:'Social media platforms are too powerful and influential to remain self-regulated. The challenge is designing rules that protect people without restricting rights. This decision belongs to democratic societies — not to the platforms themselves.'}
+],
+concepts:[
+'Regulation — government rules that control how companies or individuals behave',
+'Digital Services Act (DSA) — the EU\'s 2023 law regulating large social media platforms',
+'Algorithmic transparency — making public how content recommendation systems work',
+'Content moderation — the process of reviewing and removing harmful content',
+'Attention economy — business model where platforms profit from user attention',
+'GDPR — EU\'s General Data Protection Regulation governing personal data',
+'Age verification — systems to confirm users meet minimum age requirements',
+'Free speech — the right to express opinions without censorship',
+'Self-regulation — when companies set and enforce their own rules',
+'Data privacy — the right to control how your personal information is used'
+],
+vocab:['regulation','Digital Services Act','algorithm','content moderation','misinformation','free speech','censorship','attention economy','GDPR','data privacy','age verification','accountability','self-regulation','transparency','algorithmic bias','Section 230'],
+sources:[
+{b:'b-or',t:'European Commission — Digital Services Act (2023)',apa:'European Commission. (2023). Digital Services Act. EC. https://digital-strategy.ec.europa.eu/en/policies/digital-services-act-package',n:'Primary source for EU regulation — very credible and specific. The DSA is the world\'s most comprehensive social media law.'},
+{b:'b-nw',t:'BBC — Australia\'s social media ban for under-16s explained',apa:'BBC News. (2024, November 28). Australia passes social media ban for children under 16. BBC. https://www.bbc.com/news/articles/c9dm1g6lp2no',n:'Clear, recent, internationally relevant case study. Good for showing a real-world government response.'},
+{b:'b-ac',t:'Zuboff, S. — The Age of Surveillance Capitalism (2019)',apa:'Zuboff, S. (2019). The age of surveillance capitalism: The fight for a human future at the new frontier of power. PublicAffairs.',n:'Landmark academic book arguing platforms exploit personal data. Use for analytical depth.'},
+{b:'b-or',t:'UNICEF — Children\'s rights and social media',apa:'UNICEF. (2021). Policy guidance on AI for children. UNICEF. https://www.unicef.org/globalinsight/reports/policy-guidance-ai-children',n:'UN source — excellent for the child protection argument. Very credible globally.'},
+{b:'b-nw',t:'The Atlantic — Get Smartphones Out of Schools Now (Haidt, 2023)',apa:'Haidt, J. (2023). Get smartphones out of schools now. The Atlantic. https://www.theatlantic.com/',n:'Well-argued, credible opinion piece by a leading researcher — shows how to use sources critically.'}
+]},
+
+t2q1:{color:'#5b9bd5',tag:'TOPIC 02 · Democracy & Citizenship',
+title:'What can movements like "No Kings" tell us about political dissatisfaction?',
+intro:'The "No Kings" protest movement that emerged in the US in 2025 reflects deep frustration with political power, inequality, and democratic backsliding. This question asks you to analyse what drives people to protest and what it reveals about the health of democracy today.',
+structure:[
+{t:'Introduction',b:'Hook: millions took to the streets across the US in 2025 under the "No Kings" banner. What drives ordinary people to protest? Thesis: such movements reveal that formal democracy — voting — is no longer sufficient for many citizens who feel unheard.'},
+{t:'Background',b:'What is the "No Kings" movement? Emerged in response to perceived authoritarian tendencies and concentrated power in US politics. Draws on a deep historical tradition: the American Revolution itself was a rejection of monarchy. Context: political polarisation, growing wealth inequality, declining institutional trust.'},
+{t:'Main Point 1 — What protest movements tell us',b:'Protest is a form of political participation when people feel formal channels have failed. They signal a gap between what citizens expect from democracy and what they experience. Historical parallel: the Civil Rights Movement, Women\'s Suffrage — dissatisfaction is often the engine of democratic change.'},
+{t:'Main Point 2 — Root causes of dissatisfaction',b:'Growing wealth inequality: the richest 1% hold more wealth than the bottom 90% in the US. Declining trust in institutions: media, government, courts all face historically low trust ratings. Social media amplifies both voices and grievances. Young people especially feel locked out of economic and political systems.'},
+{t:'Critical Reflection',b:'Are protests effective? Some lead to landmark change (Civil Rights Act), others fade without policy impact. Risk of polarisation: "No Kings" supporters and opponents inhabit different information worlds. Important distinction: what separates healthy democratic protest from destabilisation?'},
+{t:'Conclusion',b:'Movements like "No Kings" are symptoms of deeper democratic strain. They remind us that democracy is not just elections — it requires ongoing participation, accountability, and responsiveness from those in power. Whether they lead to change depends on whether leaders listen.'}
+],
+concepts:[
+'Political dissatisfaction — when citizens feel the political system does not represent them',
+'Democratic backsliding — when a democracy gradually becomes less democratic',
+'Civil disobedience — deliberately breaking laws to protest injustice (Thoreau, MLK)',
+'Populism — political approach claiming to represent "the people" against "the elite"',
+'Institutional trust — confidence in government, courts, media, and other institutions',
+'Wealth inequality — the gap between the richest and poorest in society',
+'Political polarisation — the widening divide between political groups',
+'Civic engagement — active participation in community and political life',
+'Checks and balances — systems designed to prevent any one person from having too much power',
+'Political apathy — lack of interest or engagement in political life'
+],
+vocab:['dissatisfaction','protest','democratic participation','accountability','polarisation','wealth inequality','institutional trust','civil disobedience','activism','populism','autocracy','checks and balances','civic engagement','political apathy','mobilisation'],
+sources:[
+{b:'b-nw',t:'The Guardian — "No Kings" protests explained',apa:'The Guardian. (2025). "No Kings": The protest movement challenging US politics explained. The Guardian. https://www.theguardian.com/us-news',n:'Direct, recent coverage of the movement — essential for background and context.'},
+{b:'b-or',t:'Freedom House — Freedom in the World 2024',apa:'Freedom House. (2024). Freedom in the world 2024. Freedom House. https://freedomhouse.org/report/freedom-world/2024',n:'Annual democracy index — credible for data on democratic decline globally. Very useful for intercultural comparison.'},
+{b:'b-nw',t:'BBC — Why is America so politically divided?',apa:'BBC News. (2024). Why is America so politically divided? BBC. https://www.bbc.com/news/world-us-canada',n:'Accessible and internationally recognised source for American political polarisation.'},
+{b:'b-ac',t:'Putnam, R. — Bowling Alone (2000)',apa:'Putnam, R. D. (2000). Bowling alone: The collapse and revival of American community. Simon & Schuster.',n:'Classic academic text on declining civic participation. Shows impressive depth of reading.'},
+{b:'b-or',t:'Pew Research Center — Public Trust in Government 1958–2024',apa:'Pew Research Center. (2024). Public trust in government: 1958–2024. Pew Research. https://www.pewresearch.org/politics/',n:'Data-rich source — great for specific statistics on long-term decline in political trust.'}
+]},
+
+t2q2:{color:'#5b9bd5',tag:'TOPIC 02 · Democracy & Citizenship',
+title:'How do figures like Charlie Kirk influence political debates?',
+intro:'Figures like Charlie Kirk (Turning Point USA) represent a new generation of political influencers who use social media, podcasts, and campus events to shape how young people think about politics. This question asks you to analyse their methods and impact critically — not just to agree or disagree.',
+structure:[
+{t:'Introduction',b:'Hook: Charlie Kirk has millions of social media followers and runs the largest conservative student organisation in the US. Political influencers now reach audiences that traditional media cannot. Thesis: such figures shape political debate powerfully, but their methods raise important questions about truth, critical thinking, and democratic discourse.'},
+{t:'Background',b:'Who is Charlie Kirk? Founded Turning Point USA in 2012 — now active on thousands of US campuses. Part of a broader conservative media ecosystem alongside Ben Shapiro, Tucker Carlson, Jordan Peterson. Their rise parallels the decline of trust in mainstream media. This is a global, not just American, trend.'},
+{t:'Main Point 1 — How they influence debate',b:'Social media platforms allow them to bypass traditional editorial gatekeeping and fact-checking. Short, shareable content (clips, memes) is more emotionally engaging than long analysis. They speak directly to young people\'s anxieties about identity, economy, and culture. Reach millions who have stopped following traditional news outlets.'},
+{t:'Main Point 2 — Concerns and criticisms',b:'Fact-checkers (PolitiFact, AP) frequently find misleading statistics or out-of-context claims. "Debate me" culture prioritises winning over truth-seeking. Algorithmic amplification rewards outrage — creating cycles of polarisation and radicalisation. Risk of normalising extreme positions through repetition and emotional intensity.'},
+{t:'Critical Reflection — Balance',b:'Not all influence is negative: these figures have engaged millions of young people in political debate. Free speech is fundamental to democracy — the answer is not silence but better media literacy. Compare to left-wing influencers who use the same tools. The problem may be the medium and its incentives, not just the message.'},
+{t:'Conclusion',b:'Political influencers like Charlie Kirk fill the gap left by declining institutional trust. They reflect a media revolution that has decentralised political communication. The democratic challenge is ensuring debate is grounded in facts and open to challenge — and that citizens have the tools to evaluate what they hear.'}
+],
+concepts:[
+'Political influencer — someone who shapes political views through social media rather than formal politics',
+'Algorithmic amplification — how platforms push engaging (often emotional or divisive) content to more users',
+'Fact-checking — the process of verifying whether claims are accurate',
+'Media literacy — the ability to critically analyse and evaluate media content',
+'Echo chamber — when people only encounter views they already hold',
+'Radicalisation — the process of adopting increasingly extreme political positions',
+'Mainstream media — established news organisations like BBC, NYT, NRK',
+'Conservative movement — political ideology favouring tradition, free markets, limited government',
+'Campus politics — political organising and debate within universities',
+'Partisan — strongly committed to one political side or party'
+],
+vocab:['political influencer','conservative','polarisation','media literacy','misinformation','algorithm','echo chamber','mainstream media','free speech','debate culture','mobilisation','fact-checking','partisan','ideology','populism','radicalisation'],
+sources:[
+{b:'b-nw',t:'The Atlantic — The rise of Charlie Kirk',apa:'McKay Coppins. (2022, March). The rise of Charlie Kirk. The Atlantic. https://www.theatlantic.com/politics/',n:'In-depth, credible journalism on Kirk\'s methods and influence. The Atlantic is highly respected.'},
+{b:'b-or',t:'Pew Research — Social Media and Political Discussion',apa:'Pew Research Center. (2023). Social media and political discussion. Pew Research. https://www.pewresearch.org/internet/',n:'Data on how social media shapes political views — essential statistics from a credible non-partisan source.'},
+{b:'b-nw',t:'BBC — Where young people get their political news',apa:'BBC News. (2024). Where young people get their political news. BBC. https://www.bbc.com/news/technology',n:'Directly relevant to the question of influence on the next generation of voters.'},
+{b:'b-ac',t:'Benkler, Faris & Roberts — Network Propaganda (2018)',apa:'Benkler, Y., Faris, R., & Roberts, H. (2018). Network propaganda: Manipulation, disinformation, and radicalization in American politics. Oxford University Press.',n:'Academic analysis of partisan media ecosystems. Oxford University Press — very credible.'},
+{b:'b-or',t:'PolitiFact — Charlie Kirk fact-check archive',apa:'PolitiFact. (2023). Charlie Kirk statements. PolitiFact. https://www.politifact.com/personalities/charlie-kirk/',n:'Primary fact-checking source — use to critically evaluate specific claims. Shows analytical independence.'}
+]},
+
+t2q3:{color:'#5b9bd5',tag:'TOPIC 02 · Democracy & Citizenship',
+title:'How does the Civil Rights Movement compare to Black Lives Matter?',
+intro:'Two of the most significant social movements in American history, separated by 60 years. This question asks you to compare their origins, methods, achievements, and challenges — and to reflect on what progress has and has not been made in the fight for racial equality.',
+structure:[
+{t:'Introduction',b:'Hook: in 1963 Martin Luther King gave his "I Have a Dream" speech; in 2020 millions marched after George Floyd\'s murder. Two movements, one fundamental demand: equal treatment under the law. Thesis: both movements share common roots but differ significantly in structure, tactics, media, and political context.'},
+{t:'Background — Civil Rights Movement (1954–1968)',b:'Context: legal racial segregation in the US South, systematic voter suppression, structural racism. Key events: Montgomery Bus Boycott (1955), March on Washington (1963), Selma marches (1965). Leaders: MLK, Rosa Parks, John Lewis, Malcolm X. Achievements: Civil Rights Act (1964), Voting Rights Act (1965).'},
+{t:'Background — Black Lives Matter',b:'Founded 2013 after the acquittal of Trayvon Martin\'s killer. Exploded globally after George Floyd\'s murder (May 2020) — the largest protests in US history. Deliberately decentralised, leaderless structure. Core demands: police reform, racial justice, and dismantling structural racism.'},
+{t:'Main Point 1 — Similarities',b:'Both respond to systemic racism and state violence against Black Americans. Both use non-violent protest as a primary method. Both face fierce backlash and accusations of being "divisive" or "radical." Both sparked vital national and international conversations about race and justice.'},
+{t:'Main Point 2 — Key Differences',b:'Leadership structure: CRM had clear, visible leaders vs. BLM\'s deliberately leaderless model. Media: CRM used television broadcast; BLM used Twitter, Instagram, TikTok. Political moment: CRM fought legal apartheid; BLM fights "post-racial" denial. Achievements: CRM won landmark legislation; BLM\'s legislative victories have been more limited and contested.'},
+{t:'Conclusion',b:'Both movements reflect the ongoing, unfinished struggle for racial equality in America. The fact that BLM was necessary 60 years after the CRM shows how much remains to be done. Together they demonstrate that change requires sustained pressure, and that the fight for justice does not have a finish line.'}
+],
+concepts:[
+'Systemic racism — racism embedded in laws, institutions, and social structures, not just individual attitudes',
+'Non-violent protest — deliberate peaceful resistance as a political strategy (Gandhi, MLK)',
+'Decentralised movement — organisation without central leadership or hierarchy',
+'Intersectionality — how race, gender, class, and sexuality interact and compound disadvantage',
+'Police brutality — excessive or unjustified force used by police, especially against minorities',
+'Voter suppression — deliberate efforts to prevent certain groups from voting',
+'Civil disobedience — deliberately breaking unjust laws to provoke change',
+'Social justice — the pursuit of equal rights and opportunities for all people',
+'Backlash — a strong negative reaction to social progress',
+'Reparations — compensation for historical wrongs, e.g. slavery'
+],
+vocab:['civil rights','systemic racism','segregation','non-violent protest','police brutality','intersectionality','decentralised','social justice','voter suppression','institutional racism','activism','backlash','reparations','reform','equality vs equity'],
+sources:[
+{b:'b-ac',t:'King, M. L. Jr. — Letter from Birmingham Jail (1963)',apa:'King, M. L., Jr. (1963). Letter from Birmingham jail. The Atlantic. https://www.theatlantic.com/magazine/archive/2018/02/letter-from-birmingham-jail/552461/',n:'Primary source — MLK in his own words. Extremely credible and powerful. Free online at The Atlantic. Essential reading.'},
+{b:'b-or',t:'NAACP — History of the Civil Rights Movement',apa:'NAACP. (2023). Civil rights history. NAACP. https://naacp.org/find-resources/history-explained/civil-rights-movement',n:'America\'s oldest civil rights organisation — authoritative historical source.'},
+{b:'b-nw',t:'BBC — Black Lives Matter: A history',apa:'BBC News. (2022, May 25). Black Lives Matter at two years: Where has it gone? BBC. https://www.bbc.com/news/world-us-canada',n:'Clear, well-sourced overview of BLM\'s origins and evolution from a trusted international source.'},
+{b:'b-ac',t:'Kendi, I. X. — How to Be an Antiracist (2019)',apa:'Kendi, I. X. (2019). How to be an antiracist. One World.',n:'Key contemporary text on systemic racism by a leading scholar. Shows exceptional subject depth.'},
+{b:'b-or',t:'Mapping Police Violence — 2023 Report',apa:'Mapping Police Violence. (2023). 2023 police violence report. MPV. https://mappingpoliceviolence.org/',n:'Data-driven source — great for specific statistics on racial disparities in policing. Independent research organisation.'}
+]},
+
+t2q4:{color:'#5b9bd5',tag:'TOPIC 02 · Democracy & Citizenship',
+title:'What role does culture (e.g. music by Bad Bunny) play in political expression?',
+intro:'Artists like Bad Bunny use music, lyrics, and public persona to address political issues — colonialism, identity, economic inequality, and cultural pride. This question invites you to analyse culture as a legitimate and powerful form of political participation, drawing on examples from music, sport, and art.',
+structure:[
+{t:'Introduction',b:'Hook: Bad Bunny\'s music was played on repeat at Puerto Rico\'s 2019 mass protests — which succeeded in forcing the island\'s governor to resign. Culture is not separate from politics. Thesis: music and cultural expression are powerful tools for political mobilisation, consciousness-raising, and identity affirmation.'},
+{t:'Background',b:'Long history of politically engaged music: protest songs (Bob Dylan, Nina Simone), hip-hop as social commentary (Public Enemy, Kendrick Lamar), reggaetón today. Bad Bunny: Puerto Rican artist, globally the most-streamed artist on Spotify. Has spoken publicly about colonialism, corruption, and Puerto Rican identity and pride.'},
+{t:'Main Point 1 — How music shapes political consciousness',b:'Music expresses what formal political language cannot: emotion, shared identity, lived experience. Creates solidarity among communities — a shared soundtrack to shared struggle. Reaches audiences that political speeches and news articles do not. It is accessible, emotional, and shareable.'},
+{t:'Main Point 2 — Culture and political mobilisation',b:'Puerto Rico 2019: protest songs played continuously at demonstrations that lasted weeks. Black Lives Matter and hip-hop: Childish Gambino\'s "This Is America," Kendrick Lamar\'s "Alright" became anthems of the movement. Protest movements have always had anthems — "We Shall Overcome," "This Land Is Your Land."'},
+{t:'Critical Reflection',b:'Limits of cultural power: music can raise awareness, but can it change policy on its own? The commercialisation risk: political messages become "safe" and diluted as they go mainstream. Gatekeeping: whose voices get platforms? Not all political music is equally amplified. Compare to political art, street art, and film.'},
+{t:'Conclusion',b:'Culture is politics — especially for communities whose voices are marginalised in formal democratic spaces. Artists like Bad Bunny translate political frustration into something people can feel, share, and rally around. Culture is not a replacement for political action, but it is essential fuel for it.'}
+],
+concepts:[
+'Cultural expression — using art, music, film, or performance to communicate ideas and identity',
+'Political mobilisation — organising people to take political action',
+'Colonialism — when one country controls another, often exploiting its resources and people',
+'Soft power — influencing others through culture and attraction rather than force',
+'Solidarity — unity and mutual support among a group sharing common goals',
+'Protest music — music that challenges political authority or social injustice',
+'Consciousness-raising — helping people become aware of political or social issues',
+'Diaspora — a community living outside their country of origin',
+'Intersectionality — how race, class, gender, and culture interact',
+'Decolonisation — the process of undoing the effects of colonialism'
+],
+vocab:['cultural expression','political mobilisation','colonialism','identity politics','solidarity','protest music','consciousness-raising','representation','diaspora','soft power','authenticity','social commentary','intersectionality','decolonisation','amplification'],
+sources:[
+{b:'b-nw',t:'The Guardian — Bad Bunny and Puerto Rico\'s 2019 protests',apa:'The Guardian. (2019, July 22). Bad Bunny and Ricky Martin join protesters calling for Puerto Rico governor to resign. The Guardian. https://www.theguardian.com/world/2019/jul/22/',n:'Direct documentation of music\'s role in real political protest. Essential for this question.'},
+{b:'b-nw',t:'Rolling Stone — How Bad Bunny became a political symbol',apa:'Rolling Stone. (2020). Bad Bunny: The world\'s biggest pop star on Puerto Rico and his politics. Rolling Stone. https://www.rollingstone.com/',n:'In-depth profile — useful for direct context about his political identity and voice.'},
+{b:'b-ac',t:'Rose, T. — Black Noise: Rap Music and Black Culture (1994)',apa:'Rose, T. (1994). Black noise: Rap music and Black culture in contemporary America. Wesleyan University Press.',n:'Foundational academic text on hip-hop as political expression. Shows impressive cultural depth.'},
+{b:'b-nw',t:'BBC Culture — How music became the sound of protest',apa:'BBC Culture. (2020, June 10). How music became the soundtrack of protest. BBC. https://www.bbc.com/culture/article/20200610',n:'Broad, accessible overview of protest music history — good for historical context.'},
+{b:'b-or',t:'Smithsonian — Music and the Civil Rights Movement',apa:'Smithsonian Institution. (2023). The songs of the civil rights movement. Smithsonian. https://www.si.edu/spotlight/civil-rights-songs',n:'Credible institutional source for historical parallels between music and political movements.'}
+]},
+
+t3q1:{color:'#d4697a',tag:'TOPIC 03 · Challenges Faced by English-Speaking People',
+title:'What challenges do ethnic minorities (Black Americans / Latinx / Asian Americans) in the US face today?',
+intro:'Despite legal equality, ethnic minorities in the US continue to face systemic barriers in education, employment, housing, healthcare, and the criminal justice system. This question asks you to present specific evidence and reflect on whether progress is real — and what "equality" actually means.',
+structure:[
+{t:'Introduction',b:'Hook: the US is one of the most diverse nations on earth, yet racial disparities persist across virtually every measure of wellbeing. Thesis: while formal legal equality exists, systemic racism continues to produce unequal outcomes for ethnic minorities — equality of rules does not guarantee equality of results.'},
+{t:'Background',b:'Demographics: Black Americans (~13%), Hispanic/Latinx (~19%), Asian Americans (~6%) of US population. Historical context: slavery, legal segregation, immigration restrictions, Japanese internment (WWII). Key legal milestones: Civil Rights Act (1964), Voting Rights Act (1965), Immigration Act (1965).'},
+{t:'Main Point 1 — Criminal justice and policing',b:'Black Americans are incarcerated at 5x the rate of white Americans despite similar rates of offending. Police killings: Black Americans are killed by police at disproportionately higher rates. Mass incarceration as a continuation of racial control (Michelle Alexander\'s thesis in The New Jim Crow). "The talk" — Black parents warning their children how to behave with police to stay safe.'},
+{t:'Main Point 2 — Economic inequality and housing',b:'Wealth gap: median white family wealth is approximately 8x that of Black families (Federal Reserve data). Educational segregation: school funding tied to property taxes creates unequal schools. Employment discrimination: studies show identical CVs get more callbacks with "white-sounding" names. The legacy of redlining still shapes neighbourhood segregation today.'},
+{t:'Main Point 3 — Asian American experience',b:'Model minority myth: Asian Americans seen as uniformly "successful" — this obscures enormous diversity within the community. Hate crimes against Asian Americans surged dramatically during COVID-19. History of exclusion: Chinese Exclusion Act (1882), Japanese internment (WWII). Overrepresented in some sectors, underrepresented in senior leadership roles.'},
+{t:'Conclusion',b:'Legal equality is necessary but not sufficient. Structural inequalities reproduce themselves across generations through wealth, education, and housing. Progress has been made — but it is uneven, contested, and fragile. The challenge is moving from formal equality to genuine equity.'}
+],
+concepts:[
+'Systemic racism — racism embedded in institutions, laws, and social structures rather than just individual prejudice',
+'Mass incarceration — the US\'s exceptionally high rate of imprisonment, disproportionately affecting Black and Brown people',
+'Wealth gap — the difference in accumulated wealth between racial groups',
+'Redlining — government-backed housing discrimination (1930s–1970s) that denied mortgages to Black families',
+'Model minority myth — the stereotype that Asian Americans are uniformly successful, which obscures real diversity and harm',
+'Intersectionality — how race, gender, class, and sexuality compound disadvantage',
+'Equity vs equality — equality means same rules; equity means outcomes adjusted for starting disadvantage',
+'Implicit bias — unconscious attitudes that affect how we treat people of different races',
+'DREAMers — young undocumented immigrants brought to the US as children',
+'"The Talk" — conversations Black parents have with children about how to behave with police'
+],
+vocab:['systemic racism','racial inequality','mass incarceration','wealth gap','redlining','model minority myth','intersectionality','discrimination','implicit bias','equity vs equality','microaggressions','DREAMers','hate crime','police brutality','structural inequality'],
+sources:[
+{b:'b-ac',t:'Alexander, M. — The New Jim Crow (2010)',apa:'Alexander, M. (2010). The new Jim Crow: Mass incarceration in the age of colorblindness. The New Press.',n:'Landmark book arguing mass incarceration is a new form of racial control. Essential reading for this topic.'},
+{b:'b-or',t:'Federal Reserve — Racial Wealth Gap Data',apa:'Federal Reserve. (2023). Survey of consumer finances: Racial differences in economic security. Federal Reserve. https://www.federalreserve.gov/econres/scfindex.htm',n:'US government statistical data — very credible for wealth gap statistics.'},
+{b:'b-nw',t:'The New York Times — The 1619 Project',apa:'The New York Times Magazine. (2019). The 1619 project. The New York Times. https://www.nytimes.com/interactive/2019/08/14/magazine/1619-america-slavery.html',n:'Influential journalism linking slavery\'s legacy to present-day inequality. Good for critical discussion — it is itself contested.'},
+{b:'b-or',t:'ACLU — Mass Incarceration facts',apa:'ACLU. (2023). Mass incarceration. ACLU. https://www.aclu.org/issues/smart-justice/mass-incarceration',n:'Civil liberties organisation — credible source for criminal justice statistics and analysis.'},
+{b:'b-nw',t:'NPR — Racial Disparities in Policing Persist',apa:'NPR. (2023). Racial disparities in policing persist, data shows. NPR. https://www.npr.org/sections/racial-justice/',n:'Public radio journalism — well-researched, balanced, and accessible.'}
+]},
+
+t3q2:{color:'#d4697a',tag:'TOPIC 03 · Challenges Faced by English-Speaking People',
+title:'What message does Colin in Black & White communicate about race and inequality?',
+intro:'This Netflix docuseries (2021) follows Colin Kaepernick\'s journey from high school to the NFL, exploring how racism shaped his path at every stage. It uses both personal narrative and direct political commentary to make a powerful argument about race in America — and what it costs to speak up.',
+structure:[
+{t:'Introduction',b:'Hook: Colin Kaepernick became one of the most polarising figures in American sports — not for his performance, but for taking a knee during the national anthem to protest police brutality. Colin in Black & White tells the story behind that act. Thesis: the series argues that racism is not historical — it is present, structural, deeply personal, and it has real consequences.'},
+{t:'Background — Who is Kaepernick?',b:'Mixed-race adoptee raised by a white family in California. Former NFL quarterback for the San Francisco 49ers. In 2016, began kneeling during the national anthem to protest police killings of Black Americans. NFL teams stopped signing him — he has not played since. The series blends dramatic re-enactments of his youth with his direct narration as an adult.'},
+{t:'Main Point 1 — Key messages of the series',b:'Race shapes opportunity from childhood — in sport, in school, in how you are perceived. Kaepernick experiences being "too Black" for some spaces and "not Black enough" for others — Du Bois\'s concept of "double consciousness." The NFL draft scene (comparing it to slavery) is the series\' most controversial and discussed sequence. Sport is a space where Black excellence is celebrated, but Black political speech is punished.'},
+{t:'Main Point 2 — The NFL kneeling debate',b:'Kaepernick kneeled to protest police killings of Black Americans — a peaceful, deliberate, silent act. Many white Americans interpreted it as disrespecting the flag and the military. This disagreement reveals deeper divisions about whose pain is seen as valid and whose protest is deemed acceptable. His effective ban from the NFL raises serious questions about free speech, corporate power, and racial politics.'},
+{t:'Critical Reflection',b:'The series has a clear point of view — it is not neutral journalism. Is this a strength or weakness as a text? Compare with other sports-based protests: Muhammad Ali refusing Vietnam draft, Tommie Smith\'s raised fist at 1968 Olympics. What does it mean when protest becomes "acceptable"? Does mainstream acceptance dilute the message?'},
+{t:'Conclusion',b:'Colin in Black & White is both a personal story and a political argument. It asks viewers to see racism not just in individual hatred, but in systems that determine whose voice is heard. Kaepernick\'s story remains unresolved — like the issue of racial justice in America itself.'}
+],
+concepts:[
+'Double consciousness — W.E.B. Du Bois\'s concept: the feeling of seeing yourself through the eyes of a racist society',
+'Systemic racism — discrimination embedded in institutions and structures, not just individual attitudes',
+'Free speech — the right to political expression, and its limits in employment contexts',
+'Corporate power — the authority large companies like the NFL have over athletes\' careers and speech',
+'Police brutality — excessive force by police, especially against Black Americans',
+'Symbolism — using objects or gestures (kneeling, a fist) to represent larger political ideas',
+'Narrative technique — how the series uses dramatic re-enactment, direct address, and juxtaposition',
+'Backlash — the strong negative reaction to Kaepernick\'s protest',
+'Protest — deliberate action designed to draw attention to an injustice',
+'The NFL — National Football League: America\'s most-watched sport and a major economic and cultural institution'
+],
+vocab:['racial inequality','double consciousness','systemic racism','protest','free speech','corporate power','police brutality','identity','representation','symbolism','backlash','blacklisting','narrative technique','social commentary','privilege'],
+sources:[
+{b:'b-nw',t:'The Guardian — Colin in Black & White review',apa:'The Guardian. (2021, October 29). Colin in Black & White review. The Guardian. https://www.theguardian.com/tv-and-radio/',n:'Critical review — use to show you can evaluate the series analytically as a text, not just describe it.'},
+{b:'b-ac',t:'Du Bois, W. E. B. — The Souls of Black Folk (1903)',apa:'Du Bois, W. E. B. (1903). The souls of Black folk. A. C. McClurg & Co. (Available via Project Gutenberg: https://www.gutenberg.org/)',n:'Where "double consciousness" originates — referencing this shows excellent cultural knowledge. Free online.'},
+{b:'b-nw',t:'BBC Sport — Colin Kaepernick and the kneeling protest explained',apa:'BBC Sport. (2022). Colin Kaepernick: Taking the knee and what it means. BBC. https://www.bbc.com/sport/american-football',n:'Clear factual background — good for explaining context to your examiner in neutral terms.'},
+{b:'b-or',t:'NAACP — Athletes as civil rights advocates',apa:'NAACP. (2022). Athletes as civil rights advocates. NAACP. https://naacp.org/resources/athletes-civil-rights',n:'Contextualises Kaepernick within a longer tradition of athlete-activism in American history.'},
+{b:'b-ac',t:'Coates, T. N. — Between the World and Me (2015)',apa:'Coates, T. N. (2015). Between the world and me. Spiegel & Grau.',n:'Powerful, prize-winning personal essay about being Black in America. Excellent for depth and intercultural understanding.'}
+]},
+
+t3q3:{color:'#d4697a',tag:'TOPIC 03 · Challenges Faced by English-Speaking People',
+title:'How can literature help us understand discrimination?',
+intro:'Literature gives discrimination a human face. Where statistics show scale, stories show what it feels like to be on the receiving end of injustice. This question asks you to reflect on what fiction and narrative can achieve that no other medium can — and to draw on specific texts you have read.',
+structure:[
+{t:'Introduction',b:'Hook: Harper Lee wrote "You never really understand a person until you consider things from his point of view...until you climb inside of his skin and walk around in it." Literature does exactly this. Thesis: literature builds empathy, challenges prejudice, and preserves the lived experience of discrimination in ways that transcend time and statistics.'},
+{t:'Background',b:'Define discrimination: unfair treatment based on identity (race, gender, class, sexuality, disability). Literature has always engaged with discrimination — from Uncle Tom\'s Cabin (1852) to The Hate U Give (2017). Key texts on your curriculum may include: Black and White (Volponi), To Kill a Mockingbird, Colin in Black & White.'},
+{t:'Main Point 1 — Literature builds empathy',b:'Reading fiction activates the same brain regions as real lived experience — we literally "feel" what characters feel. Allows readers to inhabit perspectives they would never otherwise access. Research by Keith Oatley (University of Toronto) shows readers of fiction score higher on empathy tests. This is literature\'s unique power: access to the inside of another life.'},
+{t:'Main Point 2 — Literature preserves and witnesses',b:'For marginalised communities, literature is testimony — it says "this happened, and it mattered." Slave narratives (Frederick Douglass, Harriet Jacobs) documented what history books obscured. Nobel laureate Toni Morrison argued literature was an act of recovery for Black American experience. Without stories, injustices fade from memory.'},
+{t:'Main Point 3 — Literature challenges and provokes',b:'Books that challenge discrimination also face bans and censorship — showing how threatening they can be to power. To Kill a Mockingbird, The Color Purple, The Hate U Give — all challenged or removed from American schools. Banning books is itself a form of discrimination: silencing uncomfortable truths. Literature forces readers to confront what they might prefer to ignore.'},
+{t:'Conclusion',b:'Literature is irreplaceable because discrimination is not just a policy problem — it is a human problem. Facts change minds, but stories change hearts. By imagining lives different from our own, literature creates the empathy that is the foundation for justice. It is also a form of resistance.'}
+],
+concepts:[
+'Empathy — the ability to understand and share the feelings of another person',
+'Testimony — a first-hand account of lived experience, especially of injustice',
+'Censorship — the suppression of speech, writing, or art considered objectionable',
+'Narrative perspective — the point of view from which a story is told',
+'Own Voices — the movement calling for stories about marginalised communities to be written by members of those communities',
+'Cultural memory — how societies remember and preserve their collective experiences',
+'Bildungsroman — a coming-of-age story, like Black and White, exploring identity formation',
+'Social commentary — literature that critiques society and its injustices',
+'Intertextuality — when a text references or builds on other texts',
+'Representation — seeing yourself reflected in the stories and media you consume'
+],
+vocab:['empathy','discrimination','representation','narrative','privilege','testimony','censorship','social commentary','literary fiction','Own Voices','cultural memory','bildungsroman','perspective','marginalisation','intertextuality'],
+sources:[
+{b:'b-ac',t:'Oatley, K. — Such Stuff as Dreams: The Psychology of Fiction (2011)',apa:'Oatley, K. (2011). Such stuff as dreams: The psychology of fiction. Wiley-Blackwell.',n:'Scientific evidence that reading fiction develops empathy — very impressive and surprising to cite.'},
+{b:'b-ac',t:'Morrison, T. — Playing in the Dark (1992)',apa:'Morrison, T. (1992). Playing in the dark: Whiteness and the literary imagination. Harvard University Press.',n:'Nobel laureate Toni Morrison on how race shapes American literature. Shows exceptional analytical depth.'},
+{b:'b-nw',t:'The Guardian — Book banning in the US reaches record high',apa:'Flood, A. (2023, September 19). Book banning in US schools reaches record high. The Guardian. https://www.theguardian.com/books/',n:'Recent data on book banning — good for the censorship angle and why it matters.'},
+{b:'b-ac',t:'Douglass, F. — Narrative of the Life of Frederick Douglass (1845)',apa:'Douglass, F. (1845). Narrative of the life of Frederick Douglass, an American slave. Anti-Slavery Office. (Available free: https://www.gutenberg.org/)',n:'One of the most powerful testimonies in American literature. Free online. Essential primary source.'},
+{b:'b-nw',t:'NPR — Why The Hate U Give still matters',apa:'NPR Books. (2021). Angie Thomas on why The Hate U Give is still relevant. NPR. https://www.npr.org/books/',n:'Discussion of contemporary YA literature and its political relevance today.'}
+]},
+
+t3q4:{color:'#d4697a',tag:'TOPIC 03 · Challenges Faced by English-Speaking People',
+title:'Has society become more equal, or do inequalities still persist?',
+intro:'A big-picture question that asks you to weigh genuine progress against persistent structural inequality. This is an invitation for critical, evidence-based reflection — you must look at multiple dimensions of equality and argue a nuanced, honest position, drawing on specific data and examples.',
+structure:[
+{t:'Introduction',b:'Hook: 60 years after the Civil Rights Act, America has had a Black president — yet Black Americans are still killed by police at disproportionate rates. Progress and inequality exist simultaneously and must be held in tension. Thesis: formal equality has advanced significantly, but structural inequalities persist and in some areas are deepening.'},
+{t:'Background — Defining key terms',b:'Equality vs equity: equality means same rules for everyone; equity means adjusting for different starting points to achieve equal outcomes. Types of inequality: racial, gender, economic, educational, healthcare access. Key legislation: Civil Rights Act (1964), Voting Rights Act (1965), Equal Pay Act (1963), Obergefell v. Hodges (same-sex marriage, 2015).'},
+{t:'Main Point 1 — Evidence of real progress',b:'Legal milestones: discrimination in employment, housing, and education is now illegal in most English-speaking countries. Women represent more than 50% of university graduates in the US, UK, and Norway. LGBTQ+ rights have advanced dramatically over 50 years. Explicit racist language and behaviour are far less socially acceptable than in 1960.'},
+{t:'Main Point 2 — Evidence of persistent inequality',b:'Wealth gap: growing, not shrinking — in the US, the richest 1% own more than the bottom 90%. Gender pay gap: women still earn around 82 cents for every dollar earned by men in the US. Mass incarceration disproportionately affects Black and Brown Americans. Voting rights rollback: many US states have introduced restrictions since 2020. Healthcare disparities: Black maternal mortality is 3x higher than white in the US.'},
+{t:'Main Point 3 — New and emerging inequalities',b:'Digital divide: not everyone benefits equally from technology — access correlates with wealth and location. AI bias: algorithms reproduce racial and gender biases at scale. Climate inequality: the poorest communities, often of colour, face the greatest climate risks. Global inequality: improvements in wealthy countries can mask deepening global disparities.'},
+{t:'Conclusion',b:'The honest answer is: both. Society has become more equal in important formal ways — but this progress is uneven, fragile, and frequently contested. True equality requires more than laws — it requires changing the systems that produce unequal outcomes across generations. Progress is real, but it is not inevitable and it is not irreversible.'}
+],
+concepts:[
+'Equality vs equity — same rules for all vs. adjusting for unequal starting points',
+'Gender pay gap — the average difference in earnings between men and women',
+'Gini coefficient — a statistical measure of wealth inequality in a society',
+'Intersectionality — how multiple identities (race, gender, class) compound disadvantage',
+'Voting rights — the legal right to vote, and how it can be suppressed or restricted',
+'Social mobility — the ability to move up or down the economic ladder across generations',
+'Meritocracy — the idea that success is based on talent and hard work alone',
+'Digital divide — unequal access to technology and the internet',
+'Climate justice — the idea that climate change affects marginalised communities most',
+'Structural inequality — disadvantage built into the systems and institutions of society'
+],
+vocab:['equality','equity','structural inequality','wealth gap','gender pay gap','systemic','progress','regression','intersectionality','Gini coefficient','social mobility','meritocracy','redistribution','privilege','discrimination','digital divide'],
+sources:[
+{b:'b-or',t:'UN Human Development Report 2023',apa:'United Nations Development Programme. (2023). Human development report 2023: Breaking the gridlock. UNDP. https://hdr.undp.org/',n:'Annual UN report with global inequality data — very credible for international comparison.'},
+{b:'b-or',t:'World Economic Forum — Global Gender Gap Report 2024',apa:'World Economic Forum. (2024). Global gender gap report 2024. WEF. https://www.weforum.org/reports/global-gender-gap-report-2024/',n:'Annual country ranking on gender equality — excellent for specific data and Scandinavian comparison.'},
+{b:'b-nw',t:'The New York Times — Inequality in America',apa:'The New York Times. (2023). Inequality in America: Causes and consequences. NYT. https://www.nytimes.com/',n:'Data journalism — visual and accessible, great for specific statistics on wealth and race.'},
+{b:'b-ac',t:'Piketty, T. — Capital in the Twenty-First Century (2014)',apa:'Piketty, T. (2014). Capital in the twenty-first century (A. Goldhammer, Trans.). Harvard University Press.',n:'Landmark economic analysis of rising wealth inequality. Shows exceptional academic breadth.'},
+{b:'b-or',t:'OECD — Income Inequality Data',apa:'OECD. (2024). Income inequality (indicator). OECD. https://data.oecd.org/inequality/income-inequality.htm',n:'International comparative data — useful for showing how countries compare and for Scandinavian context.'}
+]},
+
+t3q5:{color:'#d4697a',tag:'TOPIC 03 · Challenges Faced by English-Speaking People',
+title:'How does Black and White by Paul Volponi explore the role of privilege and consequences in society?',
+intro:'Paul Volponi\'s novel follows two best friends — Marcus (Black) and Eddie (white) — who commit the same crime and face dramatically different consequences from the justice system. It is a compact but powerful story about privilege, responsibility, and friendship under extreme pressure.',
+structure:[
+{t:'Introduction',b:'Hook: two boys, same crime, same neighbourhood, same basketball talent — but different skin colour leads to radically different outcomes. Thesis: Volponi uses the parallel structure of Marcus and Eddie\'s stories to argue that the American justice system does not treat everyone equally, and that privilege is often invisible to those who benefit from it.'},
+{t:'Background — Plot Summary',b:'Marcus (Black) and Eddie (white) rob someone at gunpoint together. The victim dies. Both are arrested. The justice system treats them differently — Marcus faces harsher prosecution and consequences. Setting: New York City, centred on a public housing basketball court. Written in 2005, but the themes are as urgent as ever.'},
+{t:'Main Point 1 — Privilege and the justice system',b:'Eddie\'s whiteness means he is treated more leniently despite committing the same crime. Marcus carries the full weight of racial stereotyping — he is seen as more dangerous and more guilty. Real-world parallel: research consistently shows Black defendants receive longer sentences for the same offences as white defendants. The novel makes this abstract statistic human, emotional, and impossible to ignore.'},
+{t:'Main Point 2 — Friendship, loyalty, and moral choices',b:'Marcus and Eddie\'s friendship is severely tested by the consequences they face. Eddie\'s failure to advocate for Marcus at a crucial moment is a form of moral cowardice. The novel asks: at what point does passively benefiting from privilege become active complicity in injustice? Basketball is a rare space of equality — outside the court, society does not offer the same fairness.'},
+{t:'Main Point 3 — Consequences and shared responsibility',b:'Both boys make choices — they are not simply victims of the system. Volponi resists making either character purely good or purely evil. The consequences extend to the victim\'s family and the wider community. Justice is not only about courts and sentences — it is also about what we owe each other as human beings.'},
+{t:'Conclusion',b:'Black and White is a deceptively simple story with deep implications. Volponi asks: can you be a good person within an unjust system? The novel\'s power lies in its specificity — two boys we genuinely care about — and its universality: a society we must confront. It is as much about what we choose to see as about what is actually real.'}
+],
+concepts:[
+'Privilege — unearned advantages based on race, class, or other identity factors',
+'Systemic racism — discrimination embedded in the justice system and other institutions',
+'Sentencing disparity — the pattern of Black defendants receiving harsher sentences for the same crimes',
+'Parallel structure — the literary technique of presenting two stories side by side to invite comparison',
+'Moral responsibility — the obligation to act ethically and face the consequences of your choices',
+'Complicity — being involved in or silently benefiting from wrongdoing',
+'Implicit bias — unconscious prejudice that affects how people (including judges and juries) make decisions',
+'Redemption — the possibility of making amends for past wrongs',
+'Basketball court as symbol — representing a space of equality that society outside does not offer',
+'Coming-of-age (bildungsroman) — a story about a young person growing up and learning difficult truths'
+],
+vocab:['privilege','systemic racism','criminal justice','moral responsibility','consequences','parallel structure','implicit bias','sentencing disparity','solidarity','betrayal','complicity','literary device','symbolism','social commentary','empathy'],
+sources:[
+{b:'b-or',t:'The Sentencing Project — Racial Disparities in Sentencing (2023)',apa:'The Sentencing Project. (2023). Racial disparities in the US criminal justice system. The Sentencing Project. https://www.sentencingproject.org/',n:'Primary data source providing real-world evidence that directly parallels the novel\'s themes.'},
+{b:'b-nw',t:'NPR — Study confirms racial disparities in sentencing',apa:'NPR. (2023). Study confirms racial disparities in sentencing. NPR. https://www.npr.org/sections/the-two-way/racial-disparities',n:'Accessible journalism reporting on academic research — good for specific statistics.'},
+{b:'b-ac',t:'Alexander, M. — The New Jim Crow (2010)',apa:'Alexander, M. (2010). The new Jim Crow: Mass incarceration in the age of colorblindness. The New Press.',n:'Provides the theoretical framework that illuminates the systemic argument Volponi dramatises in the novel.'},
+{b:'b-nw',t:'The Guardian — Book review: Black and White',apa:'The Guardian. (2006). Black and White by Paul Volponi — review. The Guardian. https://www.theguardian.com/books/',n:'Critical literary response — use to show you can evaluate the text as a piece of writing, not just describe the plot.'},
+{b:'b-ac',t:'Volponi, P. — Black and White (primary text)',apa:'Volponi, P. (2005). Black and white. Viking Juvenile.',n:'Always cite the primary text itself with specific page references where possible. This is your main source.'}
+]}
+
+};
+
+function openQ(id){
+  const q=QS[id];
+  if(!q)return;
+  const bmap={
+    'b-ac':'<span class="sbadge b-ac">Academic</span>',
+    'b-nw':'<span class="sbadge b-nw">News</span>',
+    'b-or':'<span class="sbadge b-or">Organisation</span>'
+  };
+  const stepsHTML=q.structure.map((s,i)=>`
+    <div class="step"><div class="step-n">${i+1}</div><div class="step-b"><h4>${s.t}</h4><p>${s.b}</p></div></div>
+  `).join('');
+  const conceptsHTML=q.concepts.map(c=>`<li>${c}</li>`).join('');
+  const vocabHTML=q.vocab.map(v=>`<span class="vtag">${v}</span>`).join('');
+  const srcHTML=q.sources.map(s=>`
+    <div class="src">
+      ${bmap[s.b]||''}
+      <div class="src-title">${s.t}</div>
+      <div class="src-apa">${s.apa}</div>
+      <div class="src-note">💡 ${s.n}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('detail-content').innerHTML=`
+    <div class="detail-hero" style="--cc:${q.color}">
+      <div class="dtag">${q.tag}</div>
+      <h2>${q.title}</h2>
+      <p>${q.intro}</p>
+    </div>
+    <div class="dgrid">
+      <div class="dcard">
+        <h3>📋 Presentation Structure</h3>
+        <div class="steps">${stepsHTML}</div>
+      </div>
+      <div class="dcard">
+        <h3>💡 Key Concepts &amp; Terms to Explain</h3>
+        <ul>${conceptsHTML}</ul>
+      </div>
+      <div class="dcard full">
+        <h3>🔤 Academic Vocabulary to Use</h3>
+        <div class="vtags">${vocabHTML}</div>
+      </div>
+      <div class="dcard full">
+        <h3>📚 Credible Sources — APA Ready</h3>
+        <div class="sources-list">${srcHTML}</div>
+      </div>
+    </div>
+    <div class="tip gold">
+      <span class="tip-i">🎓</span>
+      <p><strong>Grade 6 reminder:</strong> Don't just describe the issue — analyse WHY it exists, compare different perspectives, and reflect critically on what your sources agree and disagree on. Show that you think, not just that you know. And remember: <strong>cite your sources by name as you speak.</strong></p>
+    </div>
+  `;
+  go('detail');
+}
+</script>
+</body>
+</html>
